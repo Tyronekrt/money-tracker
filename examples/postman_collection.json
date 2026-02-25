@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "Money Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://127.0.0.1:8000/api/users", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api","users"] },
+        "body": { "mode": "raw", "raw": "{\"name\":\"Alice\",\"email\":\"alice@example.com\"}" }
+      }
+    },
+    {
+      "name": "Create Wallet",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://127.0.0.1:8000/api/wallets" , "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api","wallets"]},
+        "body": { "mode": "raw", "raw": "{\"user_id\":1,\"name\":\"Business\"}" }
+      }
+    },
+    {
+      "name": "Add Transaction",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://127.0.0.1:8000/api/wallets/1/transactions", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api","wallets","1","transactions"] },
+        "body": { "mode": "raw", "raw": "{\"type\":\"income\",\"amount\":1500.00,\"description\":\"Client payment\"}" }
+      }
+    },
+    {
+      "name": "Get User",
+      "request": { "method": "GET", "url": { "raw": "http://127.0.0.1:8000/api/users/1", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api","users","1"] } }
+    },
+    {
+      "name": "Get Wallet",
+      "request": { "method": "GET", "url": { "raw": "http://127.0.0.1:8000/api/wallets/1", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api","wallets","1"] } }
+    }
+  ]
+}
